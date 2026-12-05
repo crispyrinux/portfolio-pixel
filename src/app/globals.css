@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "../../design-tokens.css";
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-elevated: var(--surface-elevated);
+  --color-muted: var(--surface-muted);
+  --color-sky-band: var(--surface-sky-band);
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-primary-hover);
+  --color-on-primary: var(--accent-on-primary);
+  --color-accent: var(--accent-secondary);
+  --color-highlight: var(--highlight-mark);
+  --color-frame: var(--border-default);
+  --color-frame-strong: var(--border-strong);
+  --color-ring: var(--focus-ring);
+  --color-success: var(--status-success);
+  --color-warning: var(--status-warning);
+  --color-danger: var(--status-danger);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+/* Preserve visible high-contrast keyboard focus across every interactive element. */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background-color: var(--surface-scrim);
+}
+
+.mark-highlight {
+  background-color: var(--highlight-mark);
+  color: var(--ink-primary);
+  padding: 0.06em 0.32em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.surface-panel {
+  background-color: var(--surface-card);
+  border: var(--border-width-surface) solid var(--border-default);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.surface-callout {
+  background-color: var(--surface-elevated);
+  border: var(--border-width-surface) solid var(--border-default);
+  border-radius: var(--radius-surface);
+  box-shadow: var(--shadow-surface);
+}
+
+.surface-well {
+  background-color: var(--surface-muted);
+  border: var(--border-width-surface) solid var(--border-default);
+  border-radius: var(--radius-surface);
+}
+
+.pixel-crisp {
+  shape-rendering: crispEdges;
+  image-rendering: pixelated;
+}
